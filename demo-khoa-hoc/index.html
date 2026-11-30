@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lớp tin học tại Thủ Dầu Một | Tin học Thức Nguyễn Edu</title>
+<meta name="description" content="Lớp tin học gần Đại học Thủ Dầu Một: tin học cho học sinh lớp 3–9, ôn thi chứng chỉ CNTT và tin học văn phòng. Gọi 097 398 7939 để được tư vấn.">
+<link rel="canonical" href="/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "LocalBusiness",
+    "EducationalOrganization"
+  ],
+  "name": "Tin học Thức Nguyễn Edu",
+  "telephone": "+84973987939",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "244/33/32 Phú Lợi",
+    "addressLocality": "Thủ Dầu Một",
+    "addressCountry": "VN"
+  }
+}
+</script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="home-media.css">
+<script src="home-media.js" defer></script>
+<script src="course-motion.js" defer></script>
+<link rel="stylesheet" href="site-navigation.css">
+<script defer src="site-navigation.js"></script>
+<script src="consultation.js" defer></script>
+<link rel="stylesheet" href="site-type.css">
+</head>
+<body>
+<tn-site-navigation></tn-site-navigation>
+<x-dc>
+<helmet>
+<style>
+/* Trang chủ dùng các dải nội dung rộng và tông trắng xanh. */
+:root{
+  --navy:#0B2A5B; --ink:#0F1B33; --blue:#2563EB; --blue-d:#1D4ED8; --sky:#38BDF8; --mist:#F4F8FF; --mist2:#EAF2FF;
+  --line:#E2EAF6; --muted:#55657F; --yellow:#FACC15; --white:#FFFFFF;
+  --green:#3F8B78; --steel:#2F5A96; --deep:#1B2B4B;
+  --sans:var(--font-body);
+  --ease:cubic-bezier(.2,.75,.2,1);
+  --gx:max(16px, env(safe-area-inset-left, 0px)); --gy:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--white)}
+a{color:var(--blue)}
+h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(24px, env(safe-area-inset-left,0px));padding-right:max(24px, env(safe-area-inset-right,0px))}
+.it{font-weight:500;color:var(--blue);letter-spacing:-.01em}
+.tag{display:inline-flex;align-items:center;gap:12px;font-weight:700;color:var(--steel);font-size:15px}
+.tag b{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:30px;padding:0 10px;border-radius:9px;background:var(--navy);color:#fff;font-size:13px;letter-spacing:.04em}
+.sec-h{margin:0;font-size:clamp(30px,4.4vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+
+/* ---------- buttons: one style family across the page ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 24px;min-height:52px;border-radius:999px;border:none;background:var(--navy);color:#fff !important;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:background-color .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);box-shadow:0 10px 24px rgba(11,42,91,.18)}
+.btn:hover{background:var(--blue);transform:translateY(-2px);box-shadow:0 16px 34px rgba(37,99,235,.28)}
+.btn .roll{display:block;height:22px;overflow:hidden}
+.btn .roll>span{display:flex;flex-direction:column;transition:transform .5s var(--ease)}
+.btn .roll>span>span{height:22px;display:flex;align-items:center;white-space:nowrap}
+.btn:hover .roll>span{transform:translateY(-50%)}
+.btn .arr{width:36px;height:36px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;transform:rotate(-45deg);transition:transform .5s var(--ease);flex:none}
+.btn:hover .arr{transform:rotate(0)}
+.btn .arr svg{stroke:var(--navy)}
+.btn.light{background:#fff;color:var(--navy) !important;box-shadow:0 10px 24px rgba(11,42,91,.10)}
+.btn.light .arr{background:var(--navy)}.btn.light .arr svg{stroke:#fff}
+.btn.light:hover{background:var(--mist2)}
+.btn.ghost{background:transparent;box-shadow:none;color:var(--navy) !important;border:1.5px solid rgba(11,42,91,.25);padding-right:24px}
+.btn.ghost:hover{background:#fff}
+
+.marquee{background:var(--navy);color:#CFE0FF;overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:44px;padding:16px 0;animation:mq 34s linear infinite;will-change:transform}
+.marquee span{display:inline-flex;align-items:center;gap:44px;font-weight:700;letter-spacing:.06em;font-size:15px}
+.marquee span::after{content:"";width:8px;height:8px;border-radius:2px;background:var(--sky);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- 02 about ---------- */
+.about{padding-top:40px;padding-bottom:110px}
+.about .big{margin:18px 0 0;font:700 var(--text-section-size)/1.19 var(--font-display);letter-spacing:-.025em;color:var(--navy);text-wrap:pretty}
+.about .big .it{display:block;font-weight:inherit;letter-spacing:inherit}
+:is(#h-about,#h-res) .it{color:inherit}
+.ab-txt p{margin:0;font-size:18px;line-height:1.65;font-weight:500;color:var(--ink)}
+
+/* ---------- 03 results ---------- */
+.res{padding-bottom:100px}
+.res-box{border-radius:32px;background:var(--mist);padding:60px 52px 48px;display:flex;flex-direction:column;gap:52px;position:relative;overflow:hidden}
+.res-top{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.res-l{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:30px}
+.res-l h2{margin:0;font-size:clamp(36px,5.6vw,72px);line-height:1.02;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.ask{display:flex;max-width:460px;border-radius:999px;background:#fff;box-shadow:0 14px 34px rgba(20,27,45,.10);padding:6px}
+.ask input{flex:1;min-width:0;padding:12px 18px;border:none;background:transparent;font:inherit;color:var(--ink);border-radius:999px}
+.ask input:focus{outline:none}
+.ask:focus-within{box-shadow:0 0 0 3px rgba(56,189,248,.45),0 14px 34px rgba(20,27,45,.10)}
+.ask .btn{min-height:46px;padding:5px 5px 5px 20px}
+.ask .btn .arr{width:36px;height:36px}
+@media (max-width:760px){.res-box{padding:40px 20px 32px;border-radius:24px}}
+
+/* ---------- footer + zalo ---------- */
+
+
+
+
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+
+@supports (animation-timeline: view()){
+@media (prefers-reduced-motion: no-preference){
+  .rv{animation:rvIn linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+  @keyframes rvIn{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+}}
+</style>
+<link rel="stylesheet" href="demo-refresh.css">
+</helmet>
+<div style="font-family: var(--font-body); color: #0F1B33; background: #FFFFFF;">
+
+<main style="display:block">
+<section class="hero {{heroCls}}" id="hero" onMouseEnter="{{heroEnter}}" onMouseLeave="{{heroLeave}}" onTouchStart="{{touchStart}}" onTouchEnd="{{touchEnd}}" aria-roledescription="carousel" aria-label="Thông báo nổi bật">
+  <div class="wrap hero-in">
+    <div class="slides" id="slides" aria-live="polite">
+      <div class="slide {{s0}}" aria-hidden="{{h0}}">
+        <span class="badge a" style="--d:0">THÔNG BÁO</span>
+        <h1 class="a" style="--d:1">Khai giảng lớp mới mỗi tháng</h1>
+        <span class="t2 a" style="--d:2">TIN HỌC THIẾU NHI · LUYỆN THI CNTT · VĂN PHÒNG</span>
+        <div class="cta-row a" style="--d:7"><a class="btn" href="#dang-ky"><span class="roll"><span><span>ĐĂNG KÝ NGAY</span><span>ĐĂNG KÝ NGAY</span></span></span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a></div>
+      </div>
+      <div class="slide {{s1}}" aria-hidden="{{h1}}">
+        <span class="badge a" style="--d:0">LUYỆN THI</span>
+        <h2 class="a" style="--d:1">Chứng chỉ ứng dụng CNTT</h2>
+        <span class="t2 a" style="--d:2">CƠ BẢN VÀ NÂNG CAO</span>
+        <span class="sub a" style="--d:3">Cập nhật đề thi và lý thuyết mới. Thi tại Đại học Thủ Dầu Một.</span>
+        <span class="pill a" style="--d:4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="m9 14-2 8 5-3 5 3-2-8"></path></svg><i></i>CHỨNG CHỈ DO BỘ GD&amp;ĐT CẤP</span>
+        <div class="chips a" style="--d:5"><span class="chip"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></i>Ôn theo định dạng đề thi của trường</span><span class="chip"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></i>Thi thử trực tuyến theo cấu trúc đề thi</span></div>
+        <div class="note a" style="--d:6"><strong>Dành cho sinh viên và người đi làm cần ôn thi chứng chỉ CNTT.</strong></div>
+        <div class="cta-row a" style="--d:7"><a class="btn" href="luyen-thi-chung-chi.html"><span class="roll"><span><span>XEM KHÓA LUYỆN THI</span><span>XEM KHÓA LUYỆN THI</span></span></span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a></div>
+      </div>
+      <div class="slide {{s2}}" aria-hidden="{{h2}}">
+        <span class="badge a" style="--d:0">THIẾU NHI</span>
+        <h2 class="a" style="--d:1">Tin học cho bé lớp 3–9</h2>
+        <span class="t2 a" style="--d:2">WORD · EXCEL · POWERPOINT · CANVA</span>
+        <span class="sub a" style="--d:3">Nắm vững nền tảng máy tính, tự tin học tập ở trường</span>
+        <span class="pill a" style="--d:4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18M7 15h4"></path></svg><i></i>Học phí: hỏi khi tư vấn</span>
+        <div class="chips a" style="--d:5"><span class="chip"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></i>HỌC THỰC HÀNH</span><span class="chip"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></i>HỖ TRỢ SAU KHÓA HỌC</span></div>
+        <div class="note a" style="--d:6"><strong>Phụ huynh có thể đến xem lớp trước khi đăng ký.</strong><span>Liên hệ để biết lịch học.</span></div>
+        <div class="cta-row a" style="--d:7"><a class="btn" href="tin-hoc-thieu-nhi.html"><span class="roll"><span><span>XEM KHÓA THIẾU NHI</span><span>XEM KHÓA THIẾU NHI</span></span></span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a></div>
+      </div>
+      <div class="slide {{s3}}" aria-hidden="{{h3}}">
+        <span class="badge a" style="--d:0">NGƯỜI ĐI LÀM</span>
+        <h2 class="a" style="--d:1">Tin học văn phòng</h2>
+        <span class="t2 a" style="--d:2">WORD · EXCEL · POWERPOINT · IN ẤN</span>
+        <span class="sub a" style="--d:3">Làm việc nhanh, chính xác, chuyên nghiệp</span>
+        <span class="pill a" style="--d:4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><i></i>KHAI GIẢNG: [NGÀY]</span>
+        <div class="chips a" style="--d:5"><span class="chip"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></i>THỰC HÀNH TRÊN MÁY</span><span class="chip"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></i>KỸ NĂNG IN ẤN</span></div>
+        <div class="note a" style="--d:6"><strong>Dành cho sinh viên mới ra trường và người đi làm.</strong><span>Liên hệ để hỏi ca học.</span></div>
+        <div class="cta-row a" style="--d:7"><a class="btn" href="tin-hoc-van-phong.html"><span class="roll"><span><span>XEM KHÓA VĂN PHÒNG</span><span>XEM KHÓA VĂN PHÒNG</span></span></span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a></div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="hero-art-scene">
+        <div class="hero-art-rotor" style="{{artRotation}}">
+          <div class="hero-art-face hero-art-opening" aria-hidden="{{h0}}">
+            <img src="img/hero-khai-giang-laptop-3d.png" alt="Laptop 3D với logo TN cùng các biểu tượng Word, Excel và PowerPoint" width="1254" height="1254">
+          </div>
+          <div class="hero-art-face hero-art-certificate" aria-hidden="{{h1}}">
+            <img src="img/hero-chung-chi-cntt-tach-nen.png" alt="Bìa chứng chỉ Ứng dụng CNTT cơ bản và nâng cao" width="1280" height="853">
+          </div>
+          <div class="hero-art-face hero-art-kids" aria-hidden="{{h2}}">
+            <img src="img/hero-thieu-nhi-tach-nen.png" alt="Hai học sinh sử dụng máy tính cùng biểu tượng Word, Excel, PowerPoint và Canva" width="1240" height="1000">
+          </div>
+          <div class="hero-art-face hero-art-office" aria-hidden="{{h3}}">
+            <img src="img/hero-van-phong-tach-nen.png" alt="Kính, bút và tập báo cáo có biểu đồ minh họa tin học văn phòng" width="1000" height="856">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-ui">
+      <div class="hero-pagination">
+        <div class="hero-count" aria-hidden="true"><span>{{slideNumber}}</span><span class="hero-count-rule"></span><span>{{slideTotal}}</span></div>
+        <div class="arrows">
+          <button class="arw" id="prev" onClick="{{prev}}" type="button" aria-label="Xem mục trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg></button>
+          <button class="arw" id="next" onClick="{{next}}" type="button" aria-label="Xem mục tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></button>
+        </div>
+      </div>
+      <div class="dots" id="dots" role="group" aria-label="Chọn nội dung giới thiệu"><sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><button class="dot" type="button" aria-current="{{d.current}}" aria-label="{{d.label}}" onClick="{{d.go}}"></button></sc-for></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>WORD</span><span>EXCEL</span><span>POWERPOINT</span><span>CANVA</span><span>CNTT CƠ BẢN</span><span>CNTT NÂNG CAO</span><span>KỸ NĂNG IN ẤN</span><span>WORD</span><span>EXCEL</span><span>POWERPOINT</span><span>CANVA</span><span>CNTT CƠ BẢN</span><span>CNTT NÂNG CAO</span><span>KỸ NĂNG IN ẤN</span></div></div>
+
+<section class="course-shell" id="h-courses" aria-labelledby="course-title">
+<div class="course-stage">
+  <video class="course-background" src="video/nen-khoa-hoc-sach.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="wrap course-main">
+    <div class="course-toolbar">
+      <a class="course-home" href="index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7M5 9v11h14V9M10 20v-6h4v6"></path></svg>Quay lại trang chủ</a>
+    </div>
+    <h2 id="course-title">Tham khảo 3 khóa học</h2>
+    <div class="course-grid">
+      <a class="course-tile" href="tin-hoc-thieu-nhi.html">
+        <div class="course-media">
+          <img src="img/the-khoa-thieu-nhi.jpg" alt="Hai bạn nhỏ học máy tính với Word, Excel, PowerPoint và Canva" width="1050" height="784">
+        </div>
+        <div class="course-tile-copy">
+          <small>Học sinh lớp 3–9</small>
+          <h3>Tin học thiếu nhi</h3>
+          <p>Làm quen với máy tính, luyện gõ phím và thực hành Word, Excel, PowerPoint, Canva.</p>
+        </div>
+        <span class="course-tile-cta">Xem chi tiết<span class="sr-only"> khóa Tin học thiếu nhi</span></span>
+      </a>
+      <a class="course-tile" href="luyen-thi-chung-chi.html">
+        <div class="course-media course-media--certificate">
+          <img src="img/the-khoa-chung-chi.jpg" alt="Poster luyện thi chứng chỉ Ứng dụng CNTT cơ bản và nâng cao tại ĐH TDM" width="1050" height="700">
+        </div>
+        <div class="course-tile-copy">
+          <small>Cơ bản · Nâng cao</small>
+          <h3>Luyện thi chứng chỉ CNTT</h3>
+          <p>Ôn lý thuyết và thực hành theo đề thi tại ĐH Thủ Dầu Một.</p>
+        </div>
+        <span class="course-tile-cta">Xem chi tiết<span class="sr-only"> khóa Luyện thi chứng chỉ CNTT</span></span>
+      </a>
+      <a class="course-tile" href="tin-hoc-van-phong.html">
+        <div class="course-media">
+          <img src="img/the-khoa-van-phong.jpg" alt="Minh họa gõ văn bản Word trên máy tính và xử lý bảng tính" width="1050" height="787">
+        </div>
+        <div class="course-tile-copy">
+          <small>Người đi làm</small>
+          <h3>Tin học văn phòng</h3>
+          <p>Soạn thảo văn bản, làm báo cáo Excel, tạo bài trình chiếu và in ấn.</p>
+        </div>
+        <span class="course-tile-cta">Xem chi tiết<span class="sr-only"> khóa Tin học văn phòng</span></span>
+      </a>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="wrap about" id="gioi-thieu" aria-labelledby="h-about">
+  <div class="about-intro">
+    <div>
+      <span class="tag rv"><b>02</b>Giới thiệu lớp học</span>
+      <h2 class="big rv" id="h-about">Phòng học hiện đại, <span class="it">học vui cùng giáo viên nhiệt tình</span></h2>
+    </div>
+    <div class="ab-txt">
+      <p>Mỗi học viên có một máy tính để thực hành. Phòng học có máy lạnh, máy chiếu và nhiều giáo viên cùng kèm bài, giải đáp thắc mắc.</p>
+      <p>Lớp nằm đối diện cổng 1 Trường Đại học Thủ Dầu Một.</p>
+      <a class="class-reel-contact" href="#dang-ky">Hỏi về lớp học</a>
+    </div>
+  </div>
+  <div class="class-reel" role="region" aria-roledescription="băng ảnh" aria-label="Ảnh lớp học">
+    <div class="class-reel-track" tabindex="0" aria-label="Lướt để xem ảnh lớp học">
+        <button type="button" class="class-reel-photo" aria-label="Toàn cảnh phòng máy">
+          <img src="img/72f73860260b9c7237eaf1c097dea5c5.jpg" alt="" loading="lazy" draggable="false">
+        </button>
+        <button type="button" class="class-reel-photo" aria-label="Học viên thực hành tại lớp">
+          <img src="img/eafe984a5a83afbff069d57cf7da8239.jpg" alt="" loading="lazy" draggable="false">
+        </button>
+        <button type="button" class="class-reel-photo" aria-label="Lớp học với máy chiếu">
+          <img src="img/f551700fe54e513a9737614834cad03d.jpg" alt="" loading="lazy" draggable="false">
+        </button>
+        <button type="button" class="class-reel-photo" aria-label="Học viên thực hành trong giờ học">
+          <img src="img/372fa7ef49fcf1b9dc3cda84b687ad29.jpg" alt="" loading="lazy" draggable="false">
+        </button>
+        <button type="button" class="class-reel-photo" aria-label="Một buổi thực hành tại phòng máy">
+          <img src="img/lop-hoc-thuc-hanh.jpg" alt="" loading="lazy" draggable="false">
+        </button>
+    </div>
+    <div class="media-toolbar">
+      <button class="media-step" type="button" data-step="-1" aria-label="Ảnh lớp học trước">‹</button>
+      <button class="media-step" type="button" data-step="1" aria-label="Ảnh lớp học tiếp theo">›</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap res" aria-labelledby="h-res">
+  <div class="res-box">
+    <div class="res-top">
+      <div class="res-l">
+        <span class="tag rv"><b>03</b>Kết quả thi của học viên</span>
+        <h2 class="rv" id="h-res">Cập nhật kết quả thi hằng tháng và <span class="it">trao thưởng</span></h2>
+        <p class="result-reward rv">Học viên đạt kết quả thực hành cao được nhận thưởng tiền mặt.</p>
+        <div class="ask rv" id="askForm">
+          <label for="d-find" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Bạn muốn học gì?</label>
+          <input id="d-find" type="text" placeholder="Bạn muốn học gì? Ví dụ: Excel">
+          <a class="btn" href="#dang-ky"><span class="roll"><span><span>Tư vấn</span><span>Tư vấn</span></span></span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
+        </div>
+      </div>
+      <div class="results-library">
+        <div class="results-folders" role="group" aria-label="Chọn tháng thi">
+          <button class="result-folder" type="button" data-month="09" aria-pressed="false"><span class="folder-art" aria-hidden="true"></span>Tháng 9/2026</button>
+          <button class="result-folder" type="button" data-month="10" aria-pressed="false"><span class="folder-art" aria-hidden="true"></span>Tháng 10/2026</button>
+          <button class="result-folder" type="button" data-month="11" aria-pressed="true"><span class="folder-art" aria-hidden="true"></span>Tháng 11/2026</button>
+        </div>
+        <div class="result-viewer">
+          <div class="result-viewer-head">
+            <h3 id="result-date">Đợt thi ngày 07/11/2026</h3>
+            <label class="result-choose-date" hidden>Đợt thi <select aria-label="Chọn ngày thi"></select></label>
+          </div>
+          <button class="result-photo" type="button" aria-label="Lật sang ảnh kết quả tiếp theo">
+            <img src="img/ket-qua-thi/2026-11-07/01.jpg" alt="Ảnh kết quả thi ngày 07/11/2026" loading="lazy" draggable="false">
+          </button>
+          <div class="media-toolbar">
+            <button class="media-step" type="button" data-step="-1" aria-label="Ảnh kết quả trước">‹</button>
+            <span class="result-count" role="status"></span>
+            <button class="media-step" type="button" data-step="1" aria-label="Ảnh kết quả tiếp theo">›</button>
+          </div>
+          <a class="result-open" href="img/ket-qua-thi/2026-11-07/01.jpg" target="_blank" rel="noopener">Mở ảnh lớn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="dang-ky" aria-labelledby="h-ct">
+  <div class="wrap ct-in">
+    <div class="contact-panel">
+      <div class="contact-intro">
+        <h2 id="h-ct">Đăng ký tư vấn</h2>
+        <p>Để lại thông tin để được tư vấn và tham khảo thông tin chi tiết. Xin cảm ơn!</p>
+      </div>
+
+      <form class="contact-form" id="regForm" novalidate onSubmit="{{submit}}">
+        <sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+          <div id="formBody" class="contact-fields">
+            <label class="contact-field {{nameErr}}" for="w-name">
+              <span>Xin chào! Mình là</span>
+              <input id="w-name" type="text" placeholder="Họ và tên" aria-label="Họ và tên" autocomplete="name" required>
+            </label>
+            <label class="contact-field" for="w-course">
+              <span>Mình quan tâm đến</span>
+              <select id="w-course" aria-label="Khóa học"><option value="">Chọn khóa học</option><option>Tin học thiếu nhi (lớp 3–9)</option><option>Luyện thi chứng chỉ CNTT</option><option>Tin học văn phòng</option><option>Chưa biết, cần tư vấn</option></select>
+            </label>
+            <label class="contact-field {{phoneErr}}" for="w-phone">
+              <span>Liên hệ với mình qua</span>
+              <input id="w-phone" type="tel" placeholder="Số điện thoại / Zalo" aria-label="Số điện thoại hoặc Zalo" autocomplete="tel" inputmode="tel" required>
+            </label>
+            <label class="contact-field" for="w-time">
+              <span>Mình muốn học vào</span>
+              <input id="w-time" type="text" placeholder="Ví dụ: tối thứ 2, 4, 6" aria-label="Thời gian muốn học">
+            </label>
+            <p class="contact-message" id="msg" role="alert">{{msg}}</p>
+            <button class="btn contact-send" type="submit">Gửi đăng ký tư vấn<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></button>
+          </div>
+        </sc-if>
+        <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+          <div class="contact-done" id="done">
+            <strong>Đã nhận đăng ký tư vấn</strong>
+            <p>Thầy Thức sẽ liên hệ để tư vấn lịch học và học phí.</p>
+            <button class="btn ghost" type="button" id="again" onClick="{{again}}">Đăng ký thêm</button>
+          </div>
+        </sc-if>
+      </form>
+
+      <div class="contact-direct">
+        <p>244/33/32 Phú Lợi, Thủ Dầu Một</p>
+        <a href="https://zalo.me/0973987939" target="_blank" rel="noopener">Nhắn Zalo</a>
+        <a href="tel:0973987939">Gọi 097 3987939</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="demo-footer">
+  <div class="wrap demo-footer-grid">
+    <div>
+      <a href="index.html"><img src="img/8332a25b54d3b014a63c3a02016741ec.svg" alt="Tin học Thức Nguyễn Edu" width="1016" height="303"></a>
+      <p>Lớp tin học thực hành tại Thủ Dầu Một.</p>
+    </div>
+    <nav aria-label="Khám phá">
+      <strong>Khám phá</strong>
+      <a href="index.html">Trang chủ</a>
+      <a href="khoa-hoc.html">Khóa học</a>
+      <a href="lich-thi.html">Lịch thi</a>
+      <a href="index.html#gioi-thieu">Giới thiệu</a>
+      <a href="quan-ly-hoc-vien.html">Quản lý học viên</a>
+    </nav>
+    <nav aria-label="Các khóa học">
+      <strong>Các khóa học</strong>
+      <a href="tin-hoc-thieu-nhi.html">Tin học thiếu nhi</a>
+      <a href="luyen-thi-chung-chi.html">Luyện thi chứng chỉ CNTT</a>
+      <a href="tin-hoc-van-phong.html">Tin học văn phòng</a>
+    </nav>
+    <div class="demo-footer-contact">
+      <strong>Liên hệ</strong>
+      <p>244/33/32 Phú Lợi, Thủ Dầu Một</p>
+      <a href="tel:0973987939">Gọi 097 398 7939</a>
+      <a href="https://zalo.me/0973987939">Nhắn Zalo</a>
+      <span>Facebook: Thức Nguyễn</span>
+    </div>
+  </div>
+  <div class="wrap demo-footer-end">© Tin học Thức Nguyễn Edu</div>
+</footer>
+
+<a class="demo-zalo" href="https://zalo.me/0973987939" target="_blank" rel="noopener" aria-label="Nhắn Zalo 097 3987939"><i>Zalo</i><b>Tư vấn ngay</b></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { slide: 0, artTurn: 0, booted: false, paused: false, sent: false, msg: '', err: '' }; }
+  componentDidMount() { this.restart(); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  reduced() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  restart() { clearInterval(this.timer); if (this.reduced()) return; this.timer = setInterval(() => { if (!this.state.paused) this.showSlide(this.state.slide + 1); }, 5000); }
+  showSlide(index) {
+    const slide = (index + 4) % 4;
+    // Take the shortest turn between faces, including when the slide list wraps.
+    const movement = (slide - this.state.slide + 6) % 4 - 2;
+    this.setState({ slide, artTurn: this.state.artTurn + movement, booted: true });
+  }
+  go(index) { this.showSlide(index); this.restart(); }
+  renderVals() {
+    const st = this.state, cur = st.slide;
+    const slideLabels = ['Thông báo khai giảng', 'Luyện thi chứng chỉ CNTT', 'Tin học thiếu nhi', 'Tin học văn phòng'];
+    const v = {
+      heroCls: st.booted ? 'booted' : '',
+      heroEnter: () => this.setState({ paused: true }),
+      heroLeave: () => this.setState({ paused: false }),
+      touchStart: (e) => { this.sx = e.touches[0].clientX; },
+      touchEnd: (e) => { if (this.sx == null) return; const dx = e.changedTouches[0].clientX - this.sx; if (Math.abs(dx) > 50) this.go(cur + (dx < 0 ? 1 : -1)); this.sx = null; },
+      artRotation: '--art-angle: ' + (st.artTurn * -90) + 'deg',
+      slideNumber: String(cur + 1).padStart(2, '0'),
+      slideTotal: String(slideLabels.length).padStart(2, '0'),
+      dots: slideLabels.map((label, i) => ({ current: String(i === cur), label, go: () => this.go(i) })),
+      prev: () => this.go(cur - 1), next: () => this.go(cur + 1),
+      notSent: !st.sent, sent: st.sent, msg: st.msg,
+      nameErr: st.err === 'name' ? 'err' : '', phoneErr: st.err === 'phone' ? 'err' : '',
+      submit: async (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const name = form.querySelector('#w-name').value;
+        const phone = form.querySelector('#w-phone').value;
+        const course = form.querySelector('#w-course').value;
+        const schedule = form.querySelector('#w-time').value;
+        const err = !name.trim() ? 'name' : !/^\d{9,11}$/.test(phone.replace(/\D/g, '')) ? 'phone' : '';
+        try {
+          if (await window.sendDemoConsultation(form, { name, phone, course, schedule })) {
+            this.setState({ sent: true, err: '', msg: '' });
+          }
+        } catch (error) {
+          this.setState({ err, msg: error.message });
+        }
+      },
+      again: () => this.setState({ sent: false })
+    };
+    for (let i = 0; i < 4; i++) { v['s' + i] = i === cur ? 'on' : ''; v['h' + i] = i === cur ? 'false' : 'true'; }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản lý học viên · Tin học Thức Nguyễn Edu</title>
+  <link rel="stylesheet" href="quan-ly-hoc-vien.css">
+  <script defer src="quan-ly-hoc-vien.js"></script>
+<link rel="stylesheet" href="site-type.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a href="index.html"><img src="img/8332a25b54d3b014a63c3a02016741ec.svg" width="1016" height="303" alt="Tin học Thức Nguyễn Edu"></a>
+      <a href="khoa-hoc.html" class="back-link">Khóa học <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="loading" class="notice" role="status">Đang kiểm tra phiên đăng nhập…</p>
+    <section id="sign-in" class="card sign-in" hidden aria-labelledby="sign-in-title">
+      <h1 id="sign-in-title">Đăng nhập quản trị</h1>
+      <p>Quản lý tài khoản học viên và quyền xem tài liệu.</p>
+      <form id="login-form">
+        <label>Tên đăng nhập <input name="username" required maxlength="64" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+        <label>Mật khẩu <input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+        <p id="login-status" class="notice" role="alert"></p>
+        <button class="primary" type="submit">Đăng nhập</button>
+      </form>
+    </section>
+
+    <section id="workspace" hidden aria-labelledby="page-title">
+      <div class="heading">
+        <div>
+          <h1 id="page-title" tabindex="-1">Quản lý học viên</h1>
+          <p>Cấp tài khoản và chọn tài liệu học viên được mở.</p>
+        </div>
+        <div class="actions">
+          <button id="create" class="primary" type="button"><span aria-hidden="true">+</span> Cấp tài khoản</button>
+          <button id="logout" type="button">Đăng xuất</button>
+        </div>
+      </div>
+      <div class="card directory">
+        <div class="filters">
+          <label>Tìm học viên <input id="search" type="search" placeholder="Họ tên hoặc tên đăng nhập" autocomplete="off"></label>
+          <label>Khóa học
+            <select id="filter-course">
+              <option value="">Tất cả khóa học</option>
+              <option value="basic">CNTT cơ bản</option>
+              <option value="advanced">CNTT nâng cao</option>
+              <option value="office">Tin học văn phòng</option>
+            </select>
+          </label>
+          <label>Trạng thái
+            <select id="filter-status">
+              <option value="">Tất cả trạng thái</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="locked">Đã khóa</option>
+            </select>
+          </label>
+        </div>
+        <p id="results" class="results" role="status"></p>
+        <p id="workspace-status" class="notice" role="status"></p>
+        <div class="list-head" aria-hidden="true"><span>Học viên</span><span>Quyền học</span><span>Trạng thái</span><span>Thao tác</span></div>
+        <ul id="students" class="students" aria-label="Danh sách học viên"></ul>
+        <p id="empty" class="empty" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="student-dialog" aria-labelledby="editor-title">
+    <form id="student-form">
+      <h2 id="editor-title">Cấp tài khoản</h2>
+      <label>Họ và tên <input name="name" required maxlength="120" autocomplete="off"></label>
+      <label>Tên đăng nhập <input name="username" required maxlength="64" pattern="[a-z0-9][a-z0-9._\\-]{0,63}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="username-help"></label>
+      <p id="username-help" class="hint">Dùng chữ thường không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang.</p>
+      <fieldset>
+        <legend>Khóa được cấp quyền</legend>
+        <label class="option"><input name="courses" type="checkbox" value="basic"> CNTT cơ bản</label>
+        <label class="option"><input name="courses" type="checkbox" value="advanced"> CNTT nâng cao</label>
+        <label class="option"><input name="courses" type="checkbox" value="office"> Tin học văn phòng</label>
+      </fieldset>
+      <p class="notice" role="alert"></p>
+      <div class="actions">
+        <button class="primary" type="submit">Lưu tài khoản</button>
+        <button type="button" data-close>Hủy</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="action-dialog" aria-labelledby="action-title">
+    <form id="action-form">
+      <h2 id="action-title"></h2>
+      <p id="action-description"></p>
+      <p class="notice" role="alert"></p>
+      <div class="actions">
+        <button id="action-submit" class="primary" type="submit">Xác nhận</button>
+        <button type="button" data-close>Hủy</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="password-dialog" aria-labelledby="password-title">
+    <h2 id="password-title">Mật khẩu tạm</h2>
+    <p>Gửi thông tin này riêng cho học viên. Mật khẩu chỉ hiện trong lần này.</p>
+    <p class="account-label">Tên đăng nhập <strong id="password-username"></strong></p>
+    <label>Mật khẩu tạm <input id="generated-password" readonly autocomplete="off" spellcheck="false"></label>
+    <p id="copy-status" class="notice" role="status"></p>
+    <div class="actions">
+      <button id="copy-password" class="primary" type="button">Sao chép thông tin</button>
+      <button type="button" data-close>Đóng</button>
+    </div>
+  </dialog>
+</body>
+</html>

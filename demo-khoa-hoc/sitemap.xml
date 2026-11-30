@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>http://127.0.0.1:8787/</loc></url>
+  <url><loc>http://127.0.0.1:8787/khoa-hoc.html</loc></url>
+  <url><loc>http://127.0.0.1:8787/tin-hoc-thieu-nhi.html</loc></url>
+  <url><loc>http://127.0.0.1:8787/luyen-thi-chung-chi.html</loc></url>
+  <url><loc>http://127.0.0.1:8787/tin-hoc-van-phong.html</loc></url>
+  <url><loc>http://127.0.0.1:8787/lich-thi.html</loc></url>
+  <url><loc>http://127.0.0.1:8787/lien-he.html</loc></url>
+  <url><loc>http://127.0.0.1:8787/luyen-go.html</loc></url>
+</urlset>

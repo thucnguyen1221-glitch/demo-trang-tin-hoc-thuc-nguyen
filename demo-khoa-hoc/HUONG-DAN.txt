@@ -1,0 +1,75 @@
+DEMO WEBSITE TIN HỌC THỨC NGUYỄN EDU (bản demo có biểu mẫu và phần đăng nhập học viên)
+
+CÁC TRANG
+- index.html ................ Trang chủ
+- khoa-hoc.html ............. Trang tổng hợp 3 khóa học
+- lich-thi.html ............. Lịch thi chứng chỉ CNTT và thông báo của trường
+- tin-hoc-thieu-nhi.html .... Tin học thiếu nhi (gắp từng khối)
+- luyen-thi-chung-chi.html .. Luyện thi chứng chỉ CNTT cơ bản / nâng cao + bảng chọn ca
+- tin-hoc-van-phong.html .... Tin học văn phòng
+- tai-lieu.html ............. Đường dẫn cũ tới tài liệu ở cuối trang từng khóa
+- quan-ly-hoc-vien.html ..... Cấp tài khoản và quản lý quyền học
+- lien-he.html .............. Trang liên hệ và bản đồ lớp học
+- demo-refresh.css .......... Kiểu hiển thị cho các trang đã cập nhật
+- support.js ................ Bộ chạy giao diện (bắt buộc đi kèm, không xóa)
+- img/ ...................... Logo, ảnh lớp, ảnh chứng chỉ, biểu tượng
+
+XEM TRÊN MÁY: giải nén và chạy theo DOC-TRUOC.txt ở thư mục ngoài.
+
+TÀI LIỆU CNTT VÀ VĂN PHÒNG CÓ ĐĂNG NHẬP
+- Chạy từ thư mục dự án: node demo-khoa-hoc/serve.mjs
+- Mở khóa Chứng chỉ CNTT hoặc Tin học văn phòng, đến mục Tài liệu học tập ở cuối trang rồi bấm Mở tệp học.
+- Cấp tài khoản từ Terminal: node demo-khoa-hoc/serve.mjs add ten-hoc-vien office
+  Dùng basic cho Cơ bản, advanced cho Nâng cao và office cho Văn phòng.
+  Có thể cấp nhiều khóa, ví dụ basic,advanced,office. Mật khẩu
+  ngẫu nhiên được in ra khi cấp. Tài khoản nằm trong classroom-data của dự án.
+- Đổi khóa được cấp: node demo-khoa-hoc/serve.mjs courses ten-hoc-vien basic,office
+- Đặt lại mật khẩu: node demo-khoa-hoc/serve.mjs reset ten-hoc-vien
+- Thu hồi tài khoản: node demo-khoa-hoc/serve.mjs revoke ten-hoc-vien
+- Máy chủ xem thử chỉ nghe trên máy này. Khi mở bản HTML bằng cách bấm đúp,
+  trang vẫn hiển thị các mục công khai và dẫn đến bản có đăng nhập khi mở tệp học đã khóa.
+
+QUẢN LÝ HỌC VIÊN
+- Từ thư mục dự án, tạo tài khoản quản trị một lần:
+  node demo-khoa-hoc/serve.mjs admin-init quantri
+  Lệnh in mật khẩu ban đầu. Giữ thông tin này riêng cho chủ website.
+- Mở trang chủ, bấm Quản lý học viên ở chân trang và đăng nhập quản trị.
+- Bấm Cấp tài khoản, nhập họ tên, tên đăng nhập và chọn khóa học.
+  Trang hiện mật khẩu ngay sau khi tạo hoặc đặt lại. Gửi riêng cho học viên.
+- Dùng danh sách để chỉnh sửa họ tên và quyền học, đặt lại mật khẩu,
+  khóa hoặc mở khóa. Khi khóa hoặc đặt lại mật khẩu, phiên cũ hết hiệu lực.
+- Nếu cần đặt lại mật khẩu quản trị:
+  node demo-khoa-hoc/serve.mjs admin-reset quantri
+- Cần sao lưu thư mục classroom-data riêng. Tệp ZIP gửi IT không chứa
+  tài khoản đang dùng, mật khẩu ban đầu hay khóa kết nối Google.
+
+ĐĂNG KÝ TƯ VẤN QUA GOOGLE SHEETS VÀ EMAIL
+- Dùng một bảng Google Sheets riêng, chỉ cấp quyền cho người xử lý đăng ký.
+- Tạo Apps Script từ bảng đó và chép nội dung integrations/consultation.gs.
+  Đặt thuộc tính SPREADSHEET_ID, NOTIFICATION_EMAIL và WEBHOOK_SECRET trong
+  cài đặt dự án. SHEET_NAME là tùy chọn, mặc định là Đăng ký tư vấn.
+  Tạo khóa bí mật ngẫu nhiên ít nhất 32 ký tự và dùng cùng giá trị ở máy chủ.
+- Triển khai Apps Script dạng ứng dụng web, chạy dưới tài khoản chủ dự án,
+  cho phép máy chủ website gọi được. Webhook kiểm tra khóa bí mật trước khi
+  đọc hoặc ghi dữ liệu. Giữ bảng tính ở chế độ chia sẻ giới hạn.
+- Ở máy chủ demo, đặt biến môi trường DEMO_CONSULTATION_URL là URL /exec
+  của Apps Script, DEMO_CONSULTATION_SECRET là khóa bí mật đã đặt ở trên.
+  Với Node hỗ trợ --env-file, có thể lưu hai biến trong tệp riêng ngoài thư
+  mục demo rồi chạy node --env-file=/duong-dan-rieng/demo.env demo-khoa-hoc/serve.mjs
+- Khi đã kết nối, thử gửi dữ liệu mẫu và kiểm tra dòng đăng ký cùng hộp thư.
+  Nếu email gặp lỗi, dùng hàm retryRegistrationEmails trong dự án Apps Script.
+  Nếu trạng thái là Đang gửi và không thay đổi, kiểm tra hộp thư trước khi
+  đổi nó thành Gửi lỗi để tránh gửi trùng.
+- Nếu đưa lên tên miền HTTPS, đặt DEMO_PUBLIC_ORIGIN là địa chỉ gốc HTTPS
+  và dùng máy chủ chuyển tiếp vào Node đang nghe tại 127.0.0.1. Giữ cookie
+  phiên, chuyển nguyên đường dẫn /api và chạy lại thử nghiệm trên tên miền.
+
+GỬI LÊN GOOGLE AI STUDIO (mục Build):
+1. Tải cả thư mục (hoặc file .zip) lên.
+2. Gợi ý câu lệnh: "Đây là bản demo website trung tâm tin học (trong đó một số trang dùng
+   thẻ <x-dc> và logic trong <script data-dc-script> chạy nhờ support.js). Hãy chuyển thành dự án React/Vite giữ nguyên giao diện,
+   hiệu ứng và liên kết giữa các trang."
+
+LƯU Ý
+- Xác nhận số buổi, ca học và học phí trước khi công bố.
+- Chứng chỉ nâng cao đang ghi IU07–IU09, cần anh xác nhận lại.

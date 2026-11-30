@@ -1,0 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap");
+
+@font-face {
+  font-family: "Neutral Face";
+  src: url("fonts/neutral-face-regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+
+@font-face {
+  font-family: "Neutral Face";
+  src: url("fonts/neutral-face-bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+
+:root {
+  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-display: "Neutral Face", var(--font-body);
+  --text-body-size: clamp(15px, 1.35vw, 17px);
+  --text-body-leading: 1.65;
+  --text-section-size: clamp(28px, 4vw, 48px);
+  --text-section-leading: 1.16;
+  --section-space: clamp(46px, 7vw, 88px);
+}
+
+html { font-family: var(--font-body); }
+
+:where(button, input, select, textarea) { font-family: inherit; }
+:where(img, video) { max-inline-size: 100%; }
+:where(h1, h2, h3) { text-wrap: balance; }
+:where(p, li) { overflow-wrap: break-word; }
+
+/* Neutral Face draws uppercase letters. The secondary family supplies Vietnamese diacritics. */
+:is(h1, h2, h3, .hz-t, .hero .badge, .hero .t2, .marquee .track, .hero .btn) {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+/* The original course templates set sizes inline. Keep their interactive panels and normalize section text. */
+.site-detail #dc-root .h2 {
+  font-size: var(--text-section-size) !important;
+  line-height: var(--text-section-leading) !important;
+}
+.site-detail #dc-root .sec { padding-block: var(--section-space) !important; }
+.site-detail #dc-root :is(.sec > .wrap, #dang-ky > .wrap) p {
+  font-size: var(--text-body-size) !important;
+  line-height: var(--text-body-leading) !important;
+}
+.site-detail #dc-root .fl :is(input, select) { font-size: max(16px, 1em); }
+@media (max-width: 639px) {
+  .site-detail #dc-root #dang-ky > .wrap {
+    padding-block: var(--section-space) !important;
+    gap: 26px !important;
+  }
+  .site-detail #dc-root #dang-ky > .wrap > * { min-width: 0; }
+  .site-detail #dc-root #dang-ky h2 > span { font-size: var(--text-section-size) !important; }
+  .site-detail #dc-root .office-preview .tab { gap: 4px; padding-inline: 7px; }
+}
+

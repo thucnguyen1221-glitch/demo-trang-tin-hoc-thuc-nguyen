@@ -1,0 +1,84 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  --navy: #0b2a5b;
+  margin: 0;
+  background: #fff;
+  color: #0f1b33;
+  font: 16px/1.55 var(--font-body);
+}
+.wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+
+.contact-location { padding-block: clamp(28px, 5vw, 64px) clamp(48px, 7vw, 90px); }
+.contact-location h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(30px, 4.4vw, 52px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+.contact-channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2.3vw, 26px);
+  margin-block: 22px 26px;
+}
+.contact-channels a {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  padding: clamp(16px, 2.7vw, 34px);
+  min-height: 116px;
+  border: 1px solid #d5e6f7;
+  border-radius: 18px;
+  background: #eaf4ff;
+  color: #0b2a5b;
+  text-decoration: none;
+}
+.contact-channels a:nth-child(2) { background: #f0f4fc; }
+.contact-channels a:nth-child(3) { background: #e5f5f7; }
+.contact-channels a:hover { border-color: #7ea7d4; }
+.contact-channels strong { font-size: clamp(16px, 1.9vw, 22px); }
+.contact-channels a > span { color: #184e8c; font-size: 14px; font-weight: 700; }
+.contact-map {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d5e6f7;
+  border-radius: 22px;
+  background: #edf3fa;
+}
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(340px, 39vw, 520px);
+  border: 0;
+}
+.contact-map-card {
+  position: absolute;
+  left: 20px;
+  bottom: 28px;
+  max-width: min(390px, 60%);
+  padding: 18px 20px;
+  border: 1px solid #d5e6f7;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 28px #0b2a5b20;
+  color: #284768;
+}
+.contact-map-card h3 { margin: 0 0 6px; font-size: 20px; color: var(--navy); }
+.contact-map-card address { font-style: normal; font-weight: 700; }
+.contact-map-card p { margin: 3px 0 10px; font-size: 14px; }
+.contact-map-card a { color: #174785; font-size: 14px; font-weight: 700; text-underline-offset: 3px; }
+
+@media (max-width: 560px) {
+  .contact-channels { grid-template-columns: minmax(0, 1fr); }
+  .contact-channels a { min-height: 0; gap: 4px; }
+  .contact-map iframe { height: 300px; }
+  .contact-map-card { position: static; max-width: none; margin: 12px; }
+}

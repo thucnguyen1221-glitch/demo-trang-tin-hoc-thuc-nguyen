@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Học viên · Tin học Thức Nguyễn Edu</title>
+<link rel="stylesheet" href="site-type.css">
+<link rel="stylesheet" href="site-navigation.css">
+<link rel="stylesheet" href="demo-refresh.css">
+<link rel="stylesheet" href="tai-lieu.css">
+<script src="site-navigation.js" defer></script>
+<script src="hoc-vien.js" defer></script>
+</head>
+<body class="course-listing-page">
+<tn-site-navigation></tn-site-navigation>
+<main class="course-shell">
+  <section class="course-learning student-portal wrap" aria-labelledby="student-title">
+    <h1 id="student-title">Tài liệu học viên</h1>
+    <form class="learning-tool learning-login" id="student-login" hidden>
+      <h2>Đăng nhập học viên</h2>
+      <label>Tên đăng nhập <input name="username" autocomplete="username" required maxlength="64"></label>
+      <label>Mật khẩu <input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <div class="tool-actions"><button type="submit">Đăng nhập</button></div>
+    </form>
+    <div id="student-library" hidden>
+      <div class="tool-actions"><button type="button" id="student-logout">Đăng xuất</button></div>
+      <section class="learning-tool student-course" data-course="basic" hidden>
+        <h2>CNTT cơ bản</h2>
+        <div class="tool-actions"><a href="/lop-cntt-co-ban">Mở bộ ôn thi Cơ bản</a><a href="luyen-thi-chung-chi.html#cntt-co-ban">Bài tập mẫu</a><button type="button">Tải bài tập (.txt)</button></div>
+      </section>
+      <section class="learning-tool student-course" data-course="advanced" hidden>
+        <h2>CNTT nâng cao</h2>
+        <div class="tool-actions"><a href="luyen-thi-chung-chi.html#cntt-nang-cao">Làm bài trực tuyến</a><button type="button">Tải bài tập (.txt)</button></div>
+      </section>
+      <section class="learning-tool student-course" data-course="office" hidden>
+        <h2>Tin học văn phòng</h2>
+        <div class="tool-actions"><a href="tin-hoc-van-phong.html#tai-lieu">Làm bài trực tuyến</a><button type="button">Tải bài tập (.txt)</button></div>
+      </section>
+    </div>
+    <p id="student-status" role="status">Đang kiểm tra phiên đăng nhập…</p>
+    <p><a href="tin-hoc-thieu-nhi.html#luyen-go">Luyện gõ 10 ngón</a></p>
+  </section>
+</main>
+</body>
+</html>
