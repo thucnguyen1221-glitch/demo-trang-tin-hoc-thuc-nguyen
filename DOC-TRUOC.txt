@@ -1,0 +1,39 @@
+BẢN DEMO TIN HỌC THỨC NGUYỄN EDU — 30/11/2026
+
+Thư viện kết quả dùng 68 ảnh ẩn danh. Gói vẫn có ảnh lớp học và nội dung khóa học của trung tâm.
+
+MỞ BẢN DEMO
+1. Giải nén cả ZIP vào một thư mục riêng.
+2. Dùng Node.js 24. Mở Terminal hoặc PowerShell tại thư mục vừa giải nén.
+3. Chạy: node demo-khoa-hoc/serve.mjs
+4. Mở http://127.0.0.1:8787/index.html
+Mã máy chủ dùng thư viện có sẵn trong Node, không cần npm install.
+Nếu cổng 8787 đang có bản demo khác, dùng cổng 8788:
+  macOS/Linux: DEMO_LEARNING_PORT=8788 node demo-khoa-hoc/serve.mjs
+  PowerShell:  $env:DEMO_LEARNING_PORT="8788"; node demo-khoa-hoc/serve.mjs
+Sau đó mở http://127.0.0.1:8788/index.html.
+
+KIỂM TRA TÍNH NĂNG
+Tạo tài khoản mẫu CNTT Cơ bản: node demo-khoa-hoc/serve.mjs add hocvienmau basic
+Tạo tài khoản quản trị: node demo-khoa-hoc/serve.mjs admin-init quantri
+Hai lệnh sẽ in mật khẩu mới. Dùng nút Đăng nhập học viên trên menu và
+liên kết Quản lý học viên ở chân trang. Xem các lệnh khác trong
+demo-khoa-hoc/HUONG-DAN.txt.
+Một số tài liệu và đề thi mở sang Drive hoặc Azota theo quyền của dịch vụ đó.
+Lịch thi lấy thông báo trường khi có kết nối mạng.
+
+BIỂU MẪU TƯ VẤN VÀ SEO
+Gói có mã tích hợp Google Sheets và email nhưng không chứa bảng dữ liệu,
+tài khoản, tệp môi trường hay khóa kết nối đang dùng trên máy chủ.
+Xem mục Đăng ký tư vấn trong HUONG-DAN.txt để nối bảng thử trước khi gửi dữ liệu.
+SEO đã có tiêu đề, mô tả, schema, robots.txt và sitemap.xml. Khi triển khai
+một bản chính thức, đặt DEMO_PUBLIC_ORIGIN theo tên miền HTTPS của bản đó.
+Tệp robots.txt và sitemap.xml được phục vụ từ đúng địa chỉ đã cấu hình.
+
+ĐỂ GỬI CHO IT, CLAUDE HOẶC GEMINI
+Nếu công cụ không nhận ZIP, hãy giải nén và mở hoặc tải thư mục nguồn lên
+trong phiên làm việc có hỗ trợ mã nguồn.
+Gợi ý yêu cầu: Hãy đọc DOC-TRUOC.txt, chạy demo và kiểm tra thay đổi được yêu cầu.
+Dùng demo-khoa-hoc/serve.mjs để thử luồng đăng nhập, lịch thi và tư vấn.
+Dùng tài khoản và dữ liệu thử riêng. Giữ các đường dẫn trang, quyền học viên,
+nội dung và tài sản của trung tâm ngoài phạm vi chỉnh sửa.
