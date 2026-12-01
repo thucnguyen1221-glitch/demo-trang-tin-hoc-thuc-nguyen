@@ -14,7 +14,7 @@ CÁC TRANG
 - support.js ................ Bộ chạy giao diện (bắt buộc đi kèm, không xóa)
 - img/ ...................... Logo, ảnh lớp, ảnh chứng chỉ, biểu tượng
 
-XEM TRÊN MÁY: giải nén và chạy theo DOC-TRUOC.txt ở thư mục ngoài.
+XEM TRÊN MÁY: giải nén, bấm đúp index.html (cần có mạng để tải font và thư viện).
 
 TÀI LIỆU CNTT VÀ VĂN PHÒNG CÓ ĐĂNG NHẬP
 - Chạy từ thư mục dự án: node demo-khoa-hoc/serve.mjs
@@ -71,5 +71,45 @@ GỬI LÊN GOOGLE AI STUDIO (mục Build):
    hiệu ứng và liên kết giữa các trang."
 
 LƯU Ý
-- Xác nhận số buổi, ca học và học phí trước khi công bố.
-- Chứng chỉ nâng cao đang ghi IU07–IU09, cần anh xác nhận lại.
+- Tin học văn phòng: số buổi, ca học, học phí còn để [SỐ]/[CA HỌC]/[HỌC PHÍ].
+- IU07–IU09 lần lượt là Word, Excel và PowerPoint nâng cao. Kiểm tra thông báo của trường cho yêu cầu dự thi từng đợt.
+
+CẬP NHẬT FORM VÀ QUẢN LÝ HỌC VIÊN
+- Các trang công khai dùng chung /api/consultation. Trong lúc thử bằng bảng thật,
+  chỉ gửi dữ liệu khi chủ bảng muốn nhận một lượt đăng ký thử.
+- Tài khoản học viên mới hoặc vừa đặt lại mật khẩu phải đổi mật khẩu tạm tại
+  /hoc-vien.html. Tài khoản đã có vẫn giữ cách đăng nhập cũ đến khi đặt lại.
+- Admin có thể chọn ngày học cuối theo giờ Việt Nam và đánh dấu tài khoản thử
+  lúc cấp. Chỉ tài khoản đã đánh dấu mới có nút xóa thử.
+- Phiên của máy chủ Node 24 được lưu trong SQLite cùng thư mục dữ liệu tài khoản,
+  hoặc tại đường dẫn DEMO_LEARNING_SESSIONS nếu đã cấu hình riêng. Sao lưu dữ
+  liệu tài khoản ở nơi có giới hạn truy cập. Khi triển khai cần giữ thư mục này
+  qua các lần cập nhật máy chủ.
+- Kho Nâng cao và Văn phòng có đề thực hành và 3 tệp Word, Excel, PowerPoint.
+  Luôn dùng máy chủ Node để phục vụ các tệp, giữ private-learning ngoài vùng
+  phục vụ tệp tĩnh của máy chủ chuyển tiếp.
+
+TRƯỚC KHI DÙNG TÊN MIỀN CHÍNH THỨC
+- DEMO_PUBLIC_ORIGIN là địa chỉ gốc HTTPS. Canonical, Open Graph, schema và
+  sitemap tự lấy địa chỉ này. Đừng dùng máy chủ tệp tĩnh để phục vụ bản có API.
+- Ảnh đi kèm demo đã ẩn danh. DEMO_LOCAL_ORIGINAL_RESULTS=1 chỉ dùng khi xem
+  tại máy, nếu đã có ảnh riêng trong classroom-data/ket-qua-thi-goc.
+- Các giá trị tùy chọn: DEMO_FACEBOOK_URL (đường dẫn trang chính thức),
+  DEMO_CONTACT_EMAIL (email liên hệ công khai), DEMO_CONTACT_HOURS (giờ tiếp
+  khách dạng dễ đọc), DEMO_OPENING_HOURS (giờ mở cửa theo schema và khớp nội
+  dung công khai), DEMO_SEARCH_CONSOLE_VERIFICATION, DEMO_GA4_ID.
+- Google Analytics chỉ nạp sau khi người xem đồng ý. Ba thao tác được đo là
+  mở Zalo, bấm gọi và gửi đăng ký đã được máy chủ xác nhận.
+- Google Search Console và Google Business Profile cần tài khoản quản lý và
+  xác minh đúng tên miền hoặc địa chỉ. Rà soát giờ tiếp, học phí, số buổi,
+  chính sách lớp, quy định dữ liệu và nội dung được phép công khai trước khi đăng.
+
+CHAT TƯ VẤN VÀ FACEBOOK
+- Khi mở qua máy chủ Node, nút Hỏi về khóa học xuất hiện trên các trang công khai
+  có nút Zalo. Các câu hỏi gợi ý và trả lời theo nội dung có sẵn chạy trên trình duyệt.
+- Để bật tùy chọn AI, đặt DEMO_GEMINI_API_KEY trong tệp môi trường riêng của máy
+  chủ rồi khởi động lại. DEMO_GEMINI_MODEL là tùy chọn, mặc định gemini-3.5-flash-lite.
+  Chỉ câu hỏi được người xem chọn gửi cho Gemini mới đi qua API. Tệp môi trường
+  và khóa không nằm trong thư mục demo.
+- Đường dẫn fanpage và Facebook cá nhân xuất hiện ở trang Liên hệ và chân trang.
+  Có thể thay bằng DEMO_FACEBOOK_URL và DEMO_FACEBOOK_PERSONAL_URL khi triển khai.

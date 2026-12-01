@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 const scrypt = promisify(deriveKey);
-const accountFile = process.env.DEMO_LEARNING_ACCOUNTS ||
+export const accountFile = process.env.DEMO_LEARNING_ACCOUNTS ||
   fileURLToPath(new URL('../classroom-data/demo-learning-accounts.json', import.meta.url));
 const dummySalt = randomBytes(16).toString('hex');
 export const levels = ['basic', 'advanced', 'office'];
@@ -32,7 +32,12 @@ export function accountRole(account) {
 }
 
 export function studentDetails(username, account) {
-  return { username, name: account.name || '', courses: account.courses, locked: account.locked === true };
+  return { username, name: account.name || '', courses: account.courses, locked: account.locked === true,
+    expiresOn: account.expiresOn || '', expired: isExpired(account), test: account.test === true };
+}
+
+export function isExpired(account, now = Date.now()) {
+  return Boolean(account?.expiresOn && now >= Date.parse(account.expiresOn + 'T17:00:00Z'));
 }
 
 export async function passwordMatches(account, password) {
@@ -41,14 +46,15 @@ export async function passwordMatches(account, password) {
   return timingSafeEqual(digest, expected) && Boolean(account);
 }
 
-async function newPassword() {
-  const password = randomBytes(18).toString('base64url');
+async function newPassword(password = randomBytes(18).toString('base64url')) {
   const salt = randomBytes(16).toString('hex');
   const digest = (await scrypt(password, salt, 64)).toString('hex');
   return { password, credentials: { salt, digest } };
 }
 
-export async function changeAccount(action, username, { courses, name, role = 'student', locked } = {}) {
+export async function changeAccount(action, username, {
+  courses, name, role = 'student', locked, expiresOn, test, currentPassword, nextPassword,
+} = {}) {
   if (!isUsername(username)) throw new AccountError(400, 'Tên đăng nhập chỉ dùng chữ thường, số, dấu chấm, gạch dưới hoặc gạch ngang.');
   if (courses !== undefined && (!Array.isArray(courses) || courses.some(course => !levels.includes(course)))) {
     throw new AccountError(400, 'Khóa học đã chọn không hợp lệ.');
@@ -58,6 +64,13 @@ export async function changeAccount(action, username, { courses, name, role = 's
   }
   if (locked !== undefined && typeof locked !== 'boolean') {
     throw new AccountError(400, 'Trạng thái tài khoản không hợp lệ.');
+  }
+  if (expiresOn !== undefined && expiresOn !== '') {
+    const date = typeof expiresOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(expiresOn)
+      ? new Date(expiresOn + 'T00:00:00Z') : new Date(NaN);
+    if (!Number.isFinite(date.valueOf()) || date.toISOString().slice(0, 10) !== expiresOn) {
+      throw new AccountError(400, 'Ngày hết hạn không hợp lệ.');
+    }
   }
 
   await mkdir(dirname(accountFile), { recursive: true, mode: 0o700 });
@@ -86,8 +99,29 @@ export async function changeAccount(action, username, { courses, name, role = 's
       case 'reset': {
         const generated = await newPassword();
         password = generated.password;
-        account = { ...(existing || { role, courses: [...new Set(courses || [])], ...(name ? { name: name.trim() } : {}) }),
-          ...generated.credentials };
+        account = {
+          ...(existing || {
+            role, courses: [...new Set(courses || [])], ...(name ? { name: name.trim() } : {}),
+            ...(expiresOn ? { expiresOn } : {}), ...(test === true ? { test: true } : {}),
+          }),
+          ...generated.credentials,
+          mustChangePassword: role === 'student',
+        };
+        list.set(username, account);
+        break;
+      }
+      case 'change-password': {
+        if (existing.locked || isExpired(existing)) throw new AccountError(401, 'Tài khoản đã khóa hoặc hết hạn.');
+        if (typeof currentPassword !== 'string' || currentPassword.length > 128 ||
+            !await passwordMatches(existing, currentPassword)) {
+          throw new AccountError(403, 'Mật khẩu hiện tại chưa đúng.');
+        }
+        if (typeof nextPassword !== 'string' || nextPassword.length < 12 ||
+            nextPassword.length > 128 || nextPassword === currentPassword) {
+          throw new AccountError(400, 'Mật khẩu mới cần từ 12 đến 128 ký tự và khác mật khẩu hiện tại.');
+        }
+        const { credentials } = await newPassword(nextPassword);
+        account = { ...existing, ...credentials, mustChangePassword: false };
         list.set(username, account);
         break;
       }
@@ -97,11 +131,17 @@ export async function changeAccount(action, username, { courses, name, role = 's
           ...(name !== undefined ? { name: name.trim() } : {}),
           ...(courses !== undefined ? { courses: [...new Set(courses)] } : {}),
           ...(locked !== undefined ? { locked } : {}),
-          ...(locked === true && !existing.locked ? { revision: randomBytes(16).toString('hex') } : {}),
+          ...(expiresOn !== undefined ? { expiresOn } : {}),
+          ...((locked === true && !existing.locked) || (expiresOn !== undefined && expiresOn !== (existing.expiresOn || ''))
+            ? { revision: randomBytes(16).toString('hex') } : {}),
         };
         list.set(username, account);
         break;
       case 'revoke':
+        list.delete(username);
+        break;
+      case 'delete-test':
+        if (!existing.test) throw new AccountError(403, 'Chỉ được xóa tài khoản đã đánh dấu là tài khoản thử.');
         list.delete(username);
         break;
       default:

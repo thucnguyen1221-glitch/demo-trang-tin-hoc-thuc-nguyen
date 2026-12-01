@@ -1,5 +1,6 @@
 (() => {
   const form = document.querySelector('#student-login');
+  const passwordForm = document.querySelector('#student-password');
   const library = document.querySelector('#student-library');
   const status = document.querySelector('#student-status');
   const cards = [...library.querySelectorAll('[data-course]')];
@@ -16,6 +17,8 @@
 
   function showLogin() {
     form.hidden = false;
+    passwordForm.hidden = true;
+    passwordForm.reset();
     library.hidden = true;
     status.textContent = requestedBasic ? 'Đăng nhập bằng tài khoản được cấp quyền CNTT Cơ bản để mở bộ ôn thi.' : '';
   }
@@ -24,8 +27,15 @@
     const response = await request('session');
     if (response.status === 401) return showLogin();
     if (!response.ok) throw new Error('Chưa kết nối được máy chủ tài liệu.');
-    const { courses } = await response.json();
+    const { courses, mustChangePassword } = await response.json();
     form.hidden = true;
+    passwordForm.hidden = !mustChangePassword;
+    if (mustChangePassword) {
+      library.hidden = true;
+      status.textContent = 'Anh chị cần đổi mật khẩu tạm trước khi mở tài liệu.';
+      passwordForm.elements.currentPassword.focus();
+      return;
+    }
     library.hidden = false;
     cards.forEach(card => { card.hidden = !courses.includes(card.dataset.course); });
     status.textContent = requestedBasic && !courses.includes('basic')
@@ -49,17 +59,32 @@
     event.preventDefault();
     const payload = Object.fromEntries(new FormData(form));
     form.elements.password.value = '';
-    run(event.submitter, async () => {
+    run(form.querySelector('[type="submit"]'), async () => {
       const response = await request('login', payload);
       if (!response.ok) throw new Error((await response.json()).message || 'Không thể đăng nhập.');
       await showSession();
     });
   });
 
-  document.querySelector('#student-logout').addEventListener('click', event => run(event.currentTarget, async () => {
-    if (!(await request('logout', {})).ok) throw new Error('Chưa thể đăng xuất. Hãy thử lại.');
-    showLogin();
-  }));
+  passwordForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const { currentPassword, nextPassword, confirmPassword } = Object.fromEntries(new FormData(passwordForm));
+    run(passwordForm.querySelector('[type="submit"]'), async () => {
+      if (nextPassword !== confirmPassword) throw new Error('Hai lần nhập mật khẩu mới chưa khớp.');
+      const response = await request('password', { currentPassword, nextPassword });
+      if (!response.ok) throw new Error((await response.json()).message || 'Chưa đổi được mật khẩu.');
+      showLogin();
+      status.textContent = 'Đã đổi mật khẩu. Anh chị đăng nhập lại bằng mật khẩu mới.';
+      form.elements.username.focus();
+    });
+  });
+
+  for (const id of ['student-logout', 'password-logout']) {
+    document.getElementById(id).addEventListener('click', event => run(event.currentTarget, async () => {
+      if (!(await request('logout', {})).ok) throw new Error('Chưa thể đăng xuất. Hãy thử lại.');
+      showLogin();
+    }));
+  }
 
   cards.forEach(card => {
     const button = card.querySelector('button');

@@ -1,18 +1,30 @@
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const smallScreen = window.matchMedia('(max-width: 760px)');
 
   function initCourseMotion(stage) {
     const video = stage.querySelector('.course-background');
+    if (!video) return;
     video.muted = true;
-    video.addEventListener('playing', () => { video.dataset.ready = ''; });
+    let onScreen = false;
 
     function syncPlayback() {
-      if (reducedMotion.matches) video.pause();
-      else video.play().catch(() => {});
+      if (!onScreen || document.hidden || reducedMotion.matches || smallScreen.matches || navigator.connection?.saveData) {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute('src')) video.src = video.dataset.src;
+      video.play().catch(() => {});
     }
 
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      syncPlayback();
+    });
+    observer.observe(stage);
     reducedMotion.addEventListener('change', syncPlayback);
-    syncPlayback();
+    smallScreen.addEventListener('change', syncPlayback);
+    document.addEventListener('visibilitychange', syncPlayback);
   }
 
   function init() {

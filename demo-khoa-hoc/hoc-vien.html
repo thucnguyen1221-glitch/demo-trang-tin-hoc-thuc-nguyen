@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="tai-lieu.css">
 <script src="site-navigation.js" defer></script>
 <script src="hoc-vien.js" defer></script>
+<link rel="icon" type="image/png" href="img/favicon.png">
 </head>
 <body class="course-listing-page">
 <tn-site-navigation></tn-site-navigation>
@@ -22,6 +23,14 @@
       <label>Tên đăng nhập <input name="username" autocomplete="username" required maxlength="64"></label>
       <label>Mật khẩu <input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
       <div class="tool-actions"><button type="submit">Đăng nhập</button></div>
+    </form>
+    <form class="learning-tool learning-login" id="student-password" hidden>
+      <h2>Đổi mật khẩu tạm</h2>
+      <p>Dùng mật khẩu mới từ 12 ký tự để mở tài liệu.</p>
+      <label>Mật khẩu tạm <input name="currentPassword" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <label>Mật khẩu mới <input name="nextPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+      <label>Nhập lại mật khẩu mới <input name="confirmPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+      <div class="tool-actions"><button type="submit">Lưu mật khẩu</button><button type="button" id="password-logout">Đăng xuất</button></div>
     </form>
     <div id="student-library" hidden>
       <div class="tool-actions"><button type="button" id="student-logout">Đăng xuất</button></div>

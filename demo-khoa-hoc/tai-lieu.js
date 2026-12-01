@@ -144,7 +144,7 @@
         const summary = document.createElement('summary');
         const list = document.createElement('ol');
         guide.className = 'learning-guide';
-        summary.textContent = office ? 'Thực hành thêm trên bảng chi tiêu' : 'Bài thực hành Word';
+        summary.textContent = level === 'basic' ? 'Bài thực hành Word' : 'Bài thực hành theo chủ đề';
         data.guide.forEach(line => {
           const item = document.createElement('li');
           item.textContent = line;
@@ -152,6 +152,19 @@
         });
         guide.append(summary, list);
         area.append(guide);
+      }
+      if (data.files?.length) {
+        const list = document.createElement('ul');
+        list.className = 'tool-downloads';
+        for (const file of data.files) {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = file.url;
+          link.textContent = file.label;
+          item.append(link);
+          list.append(item);
+        }
+        area.append(list);
       }
       card.querySelector('.course-open').textContent = 'Đóng tệp học';
     }
@@ -189,6 +202,11 @@
           login.reset();
           loginStatus.textContent = '';
           dialog.showModal();
+        } else if (response.status === 428) {
+          const link = document.createElement('a');
+          link.href = 'hoc-vien.html';
+          link.textContent = 'Đổi mật khẩu tạm để mở tài liệu';
+          status.replaceChildren(link);
         } else if (response.status !== 401) {
           if (response.status === 403) access.hidden = false;
           status.textContent = response.data.message || 'Không thể mở tệp học.';
@@ -210,6 +228,10 @@
         const response = await call('login', Object.fromEntries(new FormData(login)));
         login.elements.password.value = '';
         if (response.status === 200) {
+          if (response.data.mustChangePassword) {
+            location.href = 'hoc-vien.html';
+            return;
+          }
           access.hidden = false;
           if (dialog.open) dialog.close();
           openMaterial(card);

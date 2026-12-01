@@ -50,9 +50,8 @@
   object-fit: cover;
   mask-image: linear-gradient(to bottom, #0006 0 195px, #000 320px);
   pointer-events: none;
-  opacity: 0;
+  opacity: .54;
 }
-.course-background[data-ready] { opacity: .54; }
 .course-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .course-main { padding-block: clamp(36px, 5vw, 70px) clamp(58px, 8vw, 100px); }
 .course-stage .course-main {
@@ -226,3 +225,88 @@
 @media (prefers-reduced-motion: reduce) {
   .demo-zalo, .demo-zalo i::before { animation: none; transition: none; }
 }
+
+.consultation-fields {
+  display: grid;
+  gap: 14px;
+  color: #1f2a44;
+}
+.consultation-fields h2, .consultation-fields h3,
+.consultation-fields p { margin: 0; }
+.consultation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+}
+.consultation-fields label { display: grid; gap: 6px; font-weight: 700; }
+.consultation-fields :is(input:not([type="hidden"]), select) {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #c9d6e5;
+  border-radius: 10px;
+  background: #fff;
+  color: #162846;
+  font: inherit;
+  font-weight: 500;
+}
+.consultation-send {
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: #0b2a5b;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.consultation-send:disabled { opacity: .65; cursor: wait; }
+.consultation-privacy,
+.consultation-fields [role="status"] { font-size: .9rem; line-height: 1.5; }
+.consultation-fields [role="status"]:empty { display: none; }
+.contact-consultation {
+  scroll-margin-top: 105px;
+  padding-block: 0 clamp(44px, 7vw, 88px);
+}
+.contact-consultation .consultation-fields {
+  width: min(100%, 760px);
+  box-sizing: border-box;
+  padding: clamp(20px, 4vw, 40px);
+  border: 1px solid #d4e3f3;
+  border-radius: 22px;
+  background: #eff6ff;
+}
+.course-faq, .site-policy {
+  margin-block: clamp(38px, 7vw, 78px);
+  color: #172846;
+}
+.course-faq h2, .site-policy h1 { color: #0b2a5b; }
+.course-faq details {
+  max-width: 860px;
+  margin-block: 10px;
+  padding: 14px 18px;
+  border: 1px solid #d4e3f3;
+  border-radius: 12px;
+  background: #f6f9fe;
+}
+.course-faq summary { cursor: pointer; font-weight: 700; }
+.course-faq details p { margin: 12px 0 0; }
+.site-policy section { max-width: 76ch; }
+.site-policy section + section { margin-top: 38px; }
+.site-policy :is(p, li), .course-faq details { line-height: 1.6; }
+.analytics-choice {
+  position: fixed;
+  inset: auto auto 18px 18px;
+  width: min(360px, calc(100vw - 36px));
+  z-index: 1200;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #cfdbed;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 28px #0b2a5b25;
+  color: #0b2a5b;
+}
+.analytics-choice p { margin: 0 0 10px; }
+.analytics-choice button { margin-right: 8px; padding: 8px 14px; font: inherit; cursor: pointer; }

@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="site-navigation.css">
 <script defer src="site-navigation.js"></script>
 <link rel="stylesheet" href="site-type.css">
+<script src="consultation.js" defer></script>
+<link rel="icon" type="image/png" href="img/favicon.png">
 </head>
 <body>
 <tn-site-navigation></tn-site-navigation>
@@ -35,19 +37,43 @@
 <section class="wrap contact-location" id="lien-he" aria-labelledby="contact-location-title">
   <h1 id="contact-location-title">Liên hệ</h1>
   <div class="contact-channels">
-    <a href="index.html#dang-ky"><strong>Đăng ký tư vấn</strong><span>Xem biểu mẫu <span aria-hidden="true">→</span></span></a>
+    <a href="#dang-ky"><strong>Đăng ký tư vấn</strong><span>Xem biểu mẫu <span aria-hidden="true">→</span></span></a>
     <a href="tel:0973987939"><strong>Gọi thầy Thức</strong><span>097 3987939 <span aria-hidden="true">→</span></span></a>
     <a href="https://zalo.me/0973987939" target="_blank" rel="noopener"><strong>Nhắn Zalo</strong><span>097 3987939 <span aria-hidden="true">↗</span></span></a>
+    <!-- site-facebook-cards -->
   </div>
   <div class="contact-map">
     <iframe title="Bản đồ vị trí lớp Tin học Thức Nguyễn Edu" src="https://maps.google.com/maps?q=10.9815319%2C106.6772601&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     <div class="contact-map-card">
       <h3>Tin học Thức Nguyễn Edu</h3>
       <address>244/33/32 Phú Lợi, Thủ Dầu Một</address>
-      <p>Phòng học đối diện cổng 1 Đại học Thủ Dầu Một.</p>
+      <!-- site-contact-details -->
+      <p>Từ cổng 1 Đại học Thủ Dầu Một, đi sang phía đối diện và theo bản đồ đến hẻm 244/33/32 Phú Lợi.</p>
       <a href="https://www.google.com/maps/dir/?api=1&amp;destination=10.9815319%2C106.6772601" target="_blank" rel="noopener">Chỉ đường đến lớp học <span aria-hidden="true">↗</span></a>
     </div>
   </div>
+</section>
+<section class="wrap contact-consultation" id="dang-ky" aria-labelledby="contact-form-title">
+  <form class="consultation-fields" data-consultation method="post" action="/api/consultation">
+    <h2 id="contact-form-title">Đăng ký tư vấn</h2>
+    <div class="consultation-grid">
+      <label>Họ và tên <input name="name" autocomplete="name" maxlength="120" required></label>
+      <label>Điện thoại hoặc Zalo <input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
+      <label>Khóa học
+        <select name="course">
+          <option value="">Chọn khóa học</option>
+          <option>Tin học thiếu nhi (lớp 3–9)</option>
+          <option>Luyện thi chứng chỉ CNTT</option>
+          <option>Tin học văn phòng</option>
+          <option>Chưa biết, cần tư vấn</option>
+        </select>
+      </label>
+      <label>Thời gian muốn học <input name="schedule" maxlength="160" placeholder="Ví dụ: tối thứ 2, 4, 6"></label>
+    </div>
+    <p class="consultation-privacy">Thông tin dùng để liên hệ tư vấn. <a href="chinh-sach.html">Xem chính sách bảo mật</a>.</p>
+    <button class="consultation-send" type="submit">Gửi đăng ký</button>
+    <p role="status" data-consultation-status></p>
+  </form>
 </section>
 </main>
 
@@ -75,10 +101,10 @@
       <p>244/33/32 Phú Lợi, Thủ Dầu Một</p>
       <a href="tel:0973987939">Gọi 097 398 7939</a>
       <a href="https://zalo.me/0973987939">Nhắn Zalo</a>
-      <span>Facebook: Thức Nguyễn</span>
+      <!-- site-facebook -->
     </div>
   </div>
-  <div class="wrap demo-footer-end">© Tin học Thức Nguyễn Edu</div>
+  <div class="wrap demo-footer-end">© Tin học Thức Nguyễn Edu · <a href="chinh-sach.html">Bảo mật và quy định học tập</a></div>
 </footer>
 <a class="demo-zalo" href="https://zalo.me/0973987939" target="_blank" rel="noopener" aria-label="Nhắn Zalo 097 3987939"><i>Zalo</i><b>Tư vấn ngay</b></a>
 </body>
