@@ -5,6 +5,7 @@ import { extname } from 'node:path';
 import { AccountError, accountRole, accounts, changeAccount, isExpired, isUsername, levels, passwordMatches, studentDetails } from './learning-accounts.mjs';
 import { accountMarker, issueSession, lookupSession, removeSession, tokenHash } from './learning-sessions.mjs';
 import { submitConsultation } from './consultation.mjs';
+import { answerAdvice } from './advice-ai.mjs';
 import { examSchedule } from './exam-schedule.mjs';
 import { renderSitePage } from './site-metadata.mjs';
 import { quizzes, wordGuide, advancedGuide, officePractice, practiceFiles } from './private-learning/materials.mjs';
@@ -271,6 +272,12 @@ if (Object.hasOwn(cliActions, command)) {
       if (path === '/lop-cntt-co-ban') return await serveBasicClassroom(request, response);
       if (path === '/api/exam-schedule' && request.method === 'GET') return json(response, 200, await examSchedule());
       if (path === '/api/consultation') return json(response, ...await submitConsultation(request, origin));
+      if (path === '/api/advice-chat') {
+        if (request.method !== 'POST') return json(response, 405, {});
+        if (request.headers.origin !== origin) return json(response, 403, {});
+        const data = await readJson(request);
+        return json(response, ...await answerAdvice(data?.question));
+      }
       if (path.startsWith('/api/learning/')) return await handleApi(request, response, path);
       return await serveFile(request, response, path);
     } catch (error) {

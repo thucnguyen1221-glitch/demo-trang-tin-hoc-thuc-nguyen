@@ -103,3 +103,13 @@ TRƯỚC KHI DÙNG TÊN MIỀN CHÍNH THỨC
 - Google Search Console và Google Business Profile cần tài khoản quản lý và
   xác minh đúng tên miền hoặc địa chỉ. Rà soát giờ tiếp, học phí, số buổi,
   chính sách lớp, quy định dữ liệu và nội dung được phép công khai trước khi đăng.
+
+CHAT TƯ VẤN VÀ FACEBOOK
+- Khi mở qua máy chủ Node, nút Hỏi về khóa học xuất hiện trên các trang công khai
+  có nút Zalo. Các câu hỏi gợi ý và trả lời theo nội dung có sẵn chạy trên trình duyệt.
+- Để bật tùy chọn AI, đặt DEMO_GEMINI_API_KEY trong tệp môi trường riêng của máy
+  chủ rồi khởi động lại. DEMO_GEMINI_MODEL là tùy chọn, mặc định gemini-3.5-flash-lite.
+  Chỉ câu hỏi được người xem chọn gửi cho Gemini mới đi qua API. Tệp môi trường
+  và khóa không nằm trong thư mục demo.
+- Đường dẫn fanpage và Facebook cá nhân xuất hiện ở trang Liên hệ và chân trang.
+  Có thể thay bằng DEMO_FACEBOOK_URL và DEMO_FACEBOOK_PERSONAL_URL khi triển khai.

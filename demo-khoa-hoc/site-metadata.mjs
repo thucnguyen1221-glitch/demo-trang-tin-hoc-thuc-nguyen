@@ -1,3 +1,5 @@
+import { adviceAiEnabled } from './advice-ai.mjs';
+
 function escapeHtml(value) {
   return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -6,7 +8,7 @@ function escapeHtml(value) {
 function facebookProfile(value) {
   try {
     const url = new URL(value);
-    if (url.protocol === 'https:' && ['facebook.com', 'www.facebook.com'].includes(url.hostname) &&
+    if (url.protocol === 'https:' && ['facebook.com', 'www.facebook.com', 'm.facebook.com'].includes(url.hostname) &&
         !url.username && !url.password && !url.port && url.pathname !== '/') return url.href;
   } catch {
     return null;
@@ -14,7 +16,14 @@ function facebookProfile(value) {
   return null;
 }
 
-const facebook = facebookProfile(process.env.DEMO_FACEBOOK_URL);
+const facebook = facebookProfile(process.env.DEMO_FACEBOOK_URL ??
+  'https://www.facebook.com/profile.php?id=61566507800226&sk=directory_links');
+const personalFacebook = facebookProfile(process.env.DEMO_FACEBOOK_PERSONAL_URL ??
+  'https://www.facebook.com/nguyen.thuc.977247/');
+const facebookLinks = [
+  { url: facebook, label: 'Facebook của kênh', detail: 'Tin học Thức Nguyễn EDU' },
+  { url: personalFacebook, label: 'Facebook cá nhân', detail: 'Thầy Thức Nguyễn' },
+].filter(link => link.url);
 const contactHours = process.env.DEMO_CONTACT_HOURS?.trim();
 const contactEmail = process.env.DEMO_CONTACT_EMAIL?.trim();
 const email = contactEmail && /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(contactEmail) ? contactEmail : '';
@@ -26,8 +35,11 @@ export function renderSitePage(html, origin) {
   const canonical = /(<link rel="canonical" href=")(\/[^"]*)(")/.exec(html);
   const title = /<title>([^<]*)<\/title>/.exec(html)?.[1];
   const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1];
-  html = html.replace('<!-- site-facebook -->', facebook
-    ? '<a href="' + escapeHtml(facebook) + '" target="_blank" rel="noopener">Facebook: Thức Nguyễn</a>' : '');
+  html = html.replace('<!-- site-facebook -->', facebookLinks.map(({ url, label }) =>
+    '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + label + '</a>').join('\n'));
+  html = html.replace('<!-- site-facebook-cards -->', facebookLinks.map(({ url, label, detail }) =>
+    '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener"><strong>' + label +
+    '</strong><span>' + detail + ' <span aria-hidden="true">↗</span></span></a>').join('\n'));
   html = html.replace('<!-- site-contact-details -->',
     (contactHours ? '<p>Giờ tiếp khách: ' + escapeHtml(contactHours) + '</p>' : '<p>Hẹn trước qua điện thoại hoặc Zalo để xem lớp và hỏi chỗ gửi xe.</p>') +
     (email ? '<p><a href="mailto:' + escapeHtml(email) + '">' + escapeHtml(email) + '</a></p>' : ''));
@@ -45,6 +57,10 @@ export function renderSitePage(html, origin) {
     ['og:image:alt', 'Tin học Thức Nguyễn EDU tại Thủ Dầu Một'],
   ];
   let tags = properties.map(([name, value]) => '<meta property="' + name + '" content="' + value + '">');
+  if (html.includes('class="demo-zalo"')) {
+    tags.push('<link rel="stylesheet" href="/advice-chat.css">');
+    tags.push('<script type="module" id="site-advice-script" src="/advice-chat.js" data-ai="' + adviceAiEnabled + '"></script>');
+  }
   if (origin.startsWith('https:') && /^[A-Za-z0-9_-]+$/.test(searchVerification || '')) {
     tags.push('<meta name="google-site-verification" content="' + searchVerification + '">');
   }
