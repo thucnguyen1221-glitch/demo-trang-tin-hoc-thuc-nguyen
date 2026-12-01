@@ -26,6 +26,8 @@
 <link rel="stylesheet" href="tai-lieu.css">
 <script src="tai-lieu.js" defer></script>
 <link rel="stylesheet" href="demo-refresh.css">
+<script src="consultation.js" defer></script>
+<link rel="icon" type="image/png" href="img/favicon.png">
 </head>
 <body class="site-detail">
 <tn-site-navigation></tn-site-navigation>
@@ -351,28 +353,35 @@ a{color:#2563EB}a:hover{color:#1E40AF}
 </div>
 </div>
 <div style="flex: 0 1 440px; background: #FFFFFF; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 60px rgba(31,42,68,0.16);">
-<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding: 32px 0;">
-<strong style="font-size: 22px; color: #1F2A44;">Đã nhận đăng ký</strong>
-<span style="color: #5B6782;">Thầy Thức sẽ gọi lại cho ba mẹ sớm nhất.</span>
-<button type="button" onClick="{{reset}}" style="padding: 12px 20px; min-height: 44px; border-radius: 12px; border: 1px solid #E3E6EC; background: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer;">Đăng ký thêm</button>
-</div>
-</sc-if>
-<sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
-<div style="display: flex; flex-direction: column; gap: 14px;">
-<h3 style="margin: 0; font-size: 22px; font-weight: 500; color: #1F2A44;">Đăng ký <strong style="font-weight: 800;">cho bé</strong></h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px;">
-<label class="fl" for="t-name"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column;"><strong style="font-size: 14px; color: #1F2A44;">Tên phụ huynh</strong><input id="t-name" type="text" placeholder="Nhập họ tên"></span></label>
-<label class="fl" for="t-phone"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column;"><strong style="font-size: 14px; color: #1F2A44;">Điện thoại</strong><input id="t-phone" type="tel" placeholder="SĐT / Zalo"></span></label>
-</div>
-<label class="fl" for="t-grade"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column;"><strong style="font-size: 14px; color: #1F2A44;">Bé đang học lớp</strong><select id="t-grade"><option>Chọn lớp</option><option>Lớp 3</option><option>Lớp 4</option><option>Lớp 5</option><option>Lớp 6</option><option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option></select></span></label>
-<button type="button" onClick="{{send}}" style="margin-top: 4px; padding: 16px; min-height: 52px; border-radius: 12px; border: none; background: #F26522; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer;">Gửi đăng ký</button>
-</div>
-</sc-if>
+<form class="consultation-fields" data-consultation method="post" action="/api/consultation">
+  <h3>Đăng ký cho bé</h3>
+  <input type="hidden" name="course" value="Tin học thiếu nhi (lớp 3–9)">
+  <div class="consultation-grid">
+    <label>Tên phụ huynh <input name="name" autocomplete="name" maxlength="120" placeholder="Nhập họ tên" required></label>
+    <label>Điện thoại hoặc Zalo <input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Nhập số điện thoại" required></label>
+  </div>
+  <label>Bé đang học lớp
+    <select name="grade" required>
+      <option value="">Chọn lớp</option>
+      <option>Lớp 3</option><option>Lớp 4</option><option>Lớp 5</option><option>Lớp 6</option>
+      <option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option>
+    </select>
+  </label>
+  <p class="consultation-privacy">Thông tin của phụ huynh dùng để liên hệ tư vấn. <a href="chinh-sach.html">Xem chính sách bảo mật</a>.</p>
+  <button class="consultation-send" type="submit">Gửi đăng ký</button>
+  <p role="status" data-consultation-status></p>
+</form>
 </div>
 </div>
 </section>
 
+
+<section class="wrap course-faq" id="cau-hoi" aria-labelledby="faq-title">
+  <h2 id="faq-title">Câu hỏi thường gặp</h2>
+  <details><summary>Bé chưa từng dùng máy tính có theo được không?</summary><p>Được. Khóa dành cho học sinh lớp 3–9 và bắt đầu từ thao tác với chuột, bàn phím và luyện gõ trước khi vào Word, Excel, PowerPoint, Canva.</p></details>
+  <details><summary>Bé có phải mang theo máy tính không?</summary><p>Phòng học có máy tính để thực hành. Nếu muốn cho bé dùng máy riêng, phụ huynh có thể hỏi thầy Thức khi chọn ca.</p></details>
+  <details><summary>Có thể đến xem lớp trước khi đăng ký không?</summary><p>Phụ huynh có thể hẹn trước qua Zalo để đến xem phòng học và hỏi về buổi học thử, ca học và học phí.</p></details>
+</section>
 <footer class="demo-footer">
   <div class="wrap demo-footer-grid">
     <div>
@@ -397,23 +406,21 @@ a{color:#2563EB}a:hover{color:#1E40AF}
       <p>244/33/32 Phú Lợi, Thủ Dầu Một</p>
       <a href="tel:0973987939">Gọi 097 398 7939</a>
       <a href="https://zalo.me/0973987939">Nhắn Zalo</a>
-      <span>Facebook: Thức Nguyễn</span>
+      <!-- site-facebook -->
     </div>
   </div>
-  <div class="wrap demo-footer-end">© Tin học Thức Nguyễn Edu</div>
+  <div class="wrap demo-footer-end">© Tin học Thức Nguyễn Edu · <a href="chinh-sach.html">Bảo mật và quy định học tập</a></div>
 </footer>
 <a class="demo-zalo" href="https://zalo.me/0973987939" target="_blank" rel="noopener" aria-label="Nhắn Zalo 097 3987939"><i>Zalo</i><b>Tư vấn ngay</b></a>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3900}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { picked: 0, topic: 0, sent: false }; }
+  constructor(props) { super(props); this.state = { picked: 0, topic: 0 }; }
   renderVals() {
     var self = this, p = this.state.picked;
     var rest = ['rotate(-6deg)', 'rotate(9deg)', 'rotate(-3deg)', 'rotate(24deg)', 'rotate(11deg)'];
-    var v = { sent: this.state.sent, notSent: !this.state.sent,
-      send: function () { self.setState({ sent: true }); },
-      reset: function () { self.setState({ sent: false }); } };
+    var v = {};
     for (var i = 0; i < 5; i++) {
       (function (k) {
         var on = k === p;

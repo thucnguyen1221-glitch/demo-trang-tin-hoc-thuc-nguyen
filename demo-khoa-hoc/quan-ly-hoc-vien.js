@@ -85,21 +85,24 @@
   }
 
   function row(student) {
-    const { username, name, courses, locked } = student;
+    const { username, name, courses, locked, expired, expiresOn, test } = student;
     const item = label('li', '', 'student');
     const identity = label('div', '', 'identity');
     identity.append(label('strong', name || username));
     if (name) identity.append(label('span', username));
+    if (test) identity.append(label('span', 'Tài khoản thử'));
+    if (expiresOn) identity.append(label('span', 'Dùng đến ' + expiresOn.split('-').reverse().join('/')));
     const actions = label('div', '', 'actions');
     actions.append(
       rowButton('Chỉnh sửa', username, () => showEditor(student)),
       rowButton('Đặt lại mật khẩu', username, () => confirmAction(student, 'reset')),
       rowButton(locked ? 'Mở khóa' : 'Khóa', username, () => confirmAction(student, 'lock')),
     );
+    if (test) actions.append(rowButton('Xóa tài khoản thử', username, () => confirmAction(student, 'delete-test')));
     item.append(
       identity,
       label('span', courses.map(course => courseNames[course]).join(' · ') || 'Chưa cấp khóa', 'course-summary'),
-      label('span', locked ? 'Đã khóa' : 'Đang hoạt động', locked ? 'status locked' : 'status'),
+      label('span', locked ? 'Đã khóa' : expired ? 'Hết hạn' : 'Đang hoạt động', locked || expired ? 'status locked' : 'status'),
       actions,
     );
     return item;
@@ -116,7 +119,7 @@
     const matching = students.filter(student =>
       normalize(student.name + ' ' + student.username).includes(query) &&
       (!course || student.courses.includes(course)) &&
-      (!status || student.locked === (status === 'locked')),
+      (!status || status === (student.locked ? 'locked' : student.expired ? 'expired' : 'active')),
     ).sort((a, b) => (a.name || a.username).localeCompare(b.name || b.username, 'vi'));
     get('results').textContent = matching.length + ' / ' + students.length + ' tài khoản';
     get('empty').hidden = matching.length > 0;
@@ -152,6 +155,8 @@
     studentForm.elements.name.value = student?.name || '';
     studentForm.elements.username.value = student?.username || '';
     studentForm.elements.username.readOnly = Boolean(student);
+    studentForm.elements.expiresOn.value = student?.expiresOn || '';
+    get('test-option').hidden = Boolean(student);
     get('username-help').hidden = Boolean(student);
     for (const box of studentForm.querySelectorAll('[name="courses"]')) {
       box.checked = Boolean(student?.courses.includes(box.value));
@@ -161,13 +166,16 @@
   }
 
   function confirmAction(student, action) {
-    requestedAction = action === 'reset' ? { action, username: student.username } :
-      { action, username: student.username, locked: !student.locked };
-    const title = action === 'reset' ? 'Đặt lại mật khẩu' : student.locked ? 'Mở khóa tài khoản' : 'Khóa tài khoản';
+    requestedAction = { action, username: student.username };
+    if (action === 'lock') requestedAction.locked = !student.locked;
+    const title = action === 'reset' ? 'Đặt lại mật khẩu' : action === 'delete-test' ? 'Xóa tài khoản thử' :
+      student.locked ? 'Mở khóa tài khoản' : 'Khóa tài khoản';
     get('action-title').textContent = title;
     get('action-submit').textContent = title;
     const displayName = student.name || student.username;
-    get('action-description').textContent = action === 'reset'
+    get('action-description').textContent = action === 'delete-test'
+      ? 'Xóa tài khoản thử ' + displayName + '? Tài khoản sẽ mất quyền mở tài liệu.'
+      : action === 'reset'
       ? 'Tạo mật khẩu tạm mới cho ' + displayName + '. Mật khẩu và phiên đăng nhập cũ sẽ hết hiệu lực.'
       : student.locked
         ? displayName + ' sẽ có thể đăng nhập lại bằng mật khẩu hiện tại.'
@@ -203,6 +211,8 @@
         name: data.get('name').trim(),
         username: editedUsername || data.get('username').trim(),
         courses,
+        expiresOn: data.get('expiresOn'),
+        test: data.has('test'),
       });
       studentDialog.close();
       saveResult(result, editedUsername ? 'Đã cập nhật tài khoản.' : 'Đã cấp tài khoản học viên.');
@@ -214,6 +224,12 @@
     void submit(actionForm, async () => {
       const result = await request('accounts', requestedAction);
       actionDialog.close();
+      if (requestedAction.action === 'delete-test') {
+        students = students.filter(student => student.username !== requestedAction.username);
+        renderList();
+        get('workspace-status').textContent = 'Đã xóa tài khoản thử.';
+        return;
+      }
       saveResult(result, result.password ? 'Đã đặt lại mật khẩu.' :
         result.account.locked ? 'Đã khóa tài khoản.' : 'Đã mở khóa tài khoản.');
     });

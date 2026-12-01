@@ -5,7 +5,7 @@
   --hero-paper: #faf5eb;
   --hero-accent: #174d63;
   background-color: var(--hero-paper);
-  background-image: url("img/nen-thu-dau-mot-3840.jpg");
+  background-image: url("img/nen-thu-dau-mot-2400.webp");
   background-size: cover;
   background-position: left bottom;
   background-repeat: no-repeat;
@@ -498,4 +498,8 @@
   .hero-art-scene, .hero-art-rotor, .hero-art-face { transform: none; transition: none; }
   .hero-art-face[aria-hidden="true"] { visibility: hidden; }
   .folder-art::after { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .hero { background-image: url("img/nen-thu-dau-mot-1000.webp"); }
 }

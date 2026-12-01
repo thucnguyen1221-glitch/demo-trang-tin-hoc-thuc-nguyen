@@ -18,7 +18,7 @@
     form.setAttribute('aria-busy', 'true');
     button.disabled = true;
     try {
-      const response = await fetch('api/consultation', {
+      const response = await fetch('/api/consultation', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, id: pending.get(key) }),
@@ -26,10 +26,30 @@
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.saved !== true) throw Error(result?.message || 'Chưa gửi được đăng ký.');
       pending.delete(key);
+      window.dispatchEvent(new Event('consultation:saved'));
       return true;
     } finally {
       form.removeAttribute('aria-busy');
       button.disabled = false;
     }
   };
+
+  document.addEventListener('submit', async event => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-consultation')) return;
+    event.preventDefault();
+    const status = form.querySelector('[data-consultation-status]');
+    const fields = Object.fromEntries(new FormData(form));
+    if (fields.grade) fields.notes = 'Bé đang học ' + fields.grade.toLowerCase();
+    delete fields.grade;
+    status.textContent = '';
+    try {
+      if (await window.sendDemoConsultation(form, fields)) {
+        form.reset();
+        status.textContent = 'Đã nhận đăng ký tư vấn. Thầy Thức sẽ liên hệ lại.';
+      }
+    } catch (error) {
+      status.textContent = error.message || 'Chưa gửi được đăng ký.';
+    }
+  });
 })();

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="quan-ly-hoc-vien.css">
   <script defer src="quan-ly-hoc-vien.js"></script>
 <link rel="stylesheet" href="site-type.css">
+<link rel="icon" type="image/png" href="img/favicon.png">
 </head>
 <body>
   <header class="bar">
@@ -56,6 +57,7 @@
               <option value="">Tất cả trạng thái</option>
               <option value="active">Đang hoạt động</option>
               <option value="locked">Đã khóa</option>
+              <option value="expired">Hết hạn</option>
             </select>
           </label>
         </div>
@@ -80,6 +82,9 @@
         <label class="option"><input name="courses" type="checkbox" value="advanced"> CNTT nâng cao</label>
         <label class="option"><input name="courses" type="checkbox" value="office"> Tin học văn phòng</label>
       </fieldset>
+      <label>Dùng tài khoản đến hết ngày <input name="expiresOn" type="date"></label>
+      <p class="hint">Để trống nếu chưa đặt ngày hết hạn. Tính theo giờ Việt Nam.</p>
+      <label class="option" id="test-option"><input name="test" type="checkbox"> Tài khoản thử, có thể xóa</label>
       <p class="notice" role="alert"></p>
       <div class="actions">
         <button class="primary" type="submit">Lưu tài khoản</button>

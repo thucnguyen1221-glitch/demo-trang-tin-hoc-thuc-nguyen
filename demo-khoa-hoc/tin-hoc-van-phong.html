@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="tai-lieu.css">
 <script src="tai-lieu.js" defer></script>
 <link rel="stylesheet" href="demo-refresh.css">
+<link rel="icon" type="image/png" href="img/favicon.png">
 </head>
 <body class="site-detail">
 <tn-site-navigation></tn-site-navigation>
@@ -340,6 +341,7 @@ a{color:#2563EB}a:hover{color:#1E40AF}
 <label class="fl" for="v-phone"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column;"><strong style="font-size: 14px; color: #1F2A44;">Điện thoại</strong><input id="v-phone" type="tel" placeholder="SĐT / Zalo"></span></label>
 </div>
 <label class="fl" for="v-time"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column;"><strong style="font-size: 14px; color: #1F2A44;">Ca tối muốn học</strong><select id="v-time" name="schedule" required><option value="">Chọn ca tối</option><option>Thứ 2, 4, 6</option><option>Thứ 3, 5, 7</option></select></span></label>
+<p class="consultation-privacy">Thông tin dùng để liên hệ tư vấn. <a href="chinh-sach.html">Xem chính sách bảo mật</a>.</p>
 <p role="alert" hidden style="margin: 0; color: #a92131"></p>
 <button type="submit" style="margin-top: 4px; padding: 16px; min-height: 52px; border-radius: 12px; border: none; background: #F26522; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer;">Xác nhận ca học</button>
 </form>
@@ -348,6 +350,13 @@ a{color:#2563EB}a:hover{color:#1E40AF}
 </div>
 </section>
 
+
+<section class="wrap course-faq" id="cau-hoi" aria-labelledby="faq-title">
+  <h2 id="faq-title">Câu hỏi thường gặp</h2>
+  <details><summary>Người mới bắt đầu hoặc lớn tuổi có học được không?</summary><p>Có. Khóa bắt đầu từ thao tác Word, Excel và PowerPoint cơ bản, với bài thực hành từng bước. Khi đăng ký, anh chị có thể cho biết phần mình cần học từ đầu.</p></details>
+  <details><summary>Tôi muốn thực hành với file Excel hoặc báo cáo đang dùng thì sao?</summary><p>Hãy mô tả việc cần làm khi đăng ký. Nếu mang tệp mẫu, anh chị nên bỏ dữ liệu khách hàng, số liệu nội bộ và thông tin riêng trước khi trao đổi với giáo viên.</p></details>
+  <details><summary>Nếu bận một buổi thì có học bù được không?</summary><p>Anh chị báo trước cho thầy Thức để hỏi ca phù hợp. Lịch học bù được trao đổi khi tư vấn theo lớp và chỗ còn trống.</p></details>
+</section>
 <footer class="demo-footer">
   <div class="wrap demo-footer-grid">
     <div>
@@ -372,10 +381,10 @@ a{color:#2563EB}a:hover{color:#1E40AF}
       <p>244/33/32 Phú Lợi, Thủ Dầu Một</p>
       <a href="tel:0973987939">Gọi 097 398 7939</a>
       <a href="https://zalo.me/0973987939">Nhắn Zalo</a>
-      <span>Facebook: Thức Nguyễn</span>
+      <!-- site-facebook -->
     </div>
   </div>
-  <div class="wrap demo-footer-end">© Tin học Thức Nguyễn Edu</div>
+  <div class="wrap demo-footer-end">© Tin học Thức Nguyễn Edu · <a href="chinh-sach.html">Bảo mật và quy định học tập</a></div>
 </footer>
 <a class="demo-zalo" href="https://zalo.me/0973987939" target="_blank" rel="noopener" aria-label="Nhắn Zalo 097 3987939"><i>Zalo</i><b>Tư vấn ngay</b></a>
 </div>
